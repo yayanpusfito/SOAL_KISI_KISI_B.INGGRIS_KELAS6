@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Kerajaan Nanas - ASAS Bahasa Inggris Kelas 4</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk tampilan ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 40%, #FEF08A 80%, #86EFAC 100%);
+            min-height: 100vh;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Pola Kulit Nanas Halus untuk Aksen */
+        .pineapple-pattern {
+            background-color: #FBBF24;
+            background-image: 
+                radial-gradient(#D97706 15%, transparent 16%),
+                radial-gradient(#D97706 15%, transparent 16%);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Animasi Mengambang */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Gaya Tombol 3D Kerajaan */
+        .btn-royal {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-royal:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0 #CBD5E1;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #F59E0B;
+            border-color: #F59E0B;
+            background-color: #FFFBEB;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #F59E0B;
+        }
+
+        /* Status Jawaban Benar & Salah */
+        .option-correct {
+            background-color: #22C55E !important;
+            border-color: #15803D !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 0 #15803D !important;
+        }
+        .option-correct .option-badge {
+            background-color: #FFFFFF !important;
+            color: #15803D !important;
+        }
+
+        .option-wrong {
+            background-color: #EF4444 !important;
+            border-color: #B91C1C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 0 #B91C1C !important;
+        }
+        .option-wrong .option-badge {
+            background-color: #FFFFFF !important;
+            color: #B91C1C !important;
+        }
+
+        /* Latar Istana Nanas SVG Fixed */
+        .kingdom-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-amber-300">
+
+    <!-- Latar Belakang Ilustrasi Kerajaan Nanas (SVG & Dekorasi) -->
+    <div class="kingdom-bg" aria-hidden="true">
+        <!-- Matahari Tropis -->
+        <div class="absolute top-6 right-8 w-20 h-20 md:w-28 md:h-28 bg-amber-300 rounded-full shadow-[0_0_50px_#FDE047] opacity-90"></div>
+        <!-- Awan -->
+        <div class="absolute top-12 left-10 text-5xl md:text-6xl opacity-80 animate-float">☁️</div>
+        <div class="absolute top-24 right-1/4 text-4xl md:text-5xl opacity-75 animate-float" style="animation-delay: 1.5s;">☁️</div>
+
+        <!-- Ilustrasi Istana Nanas di Bagian Bawah -->
+        <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" class="absolute bottom-0 w-full h-64 md:h-80">
+            <!-- Bukit Hijau Tropis -->
+            <path d="M0,260 Q360,180 720,250 T1440,220 L1440,360 L0,360 Z" fill="#4ADE80"/>
+            <path d="M0,290 Q480,230 960,290 T1440,260 L1440,360 L0,360 Z" fill="#22C55E"/>
+
+            <!-- Istana Nanas di Kiri -->
+            <g transform="translate(90, 95)">
+                <!-- Daun Mahkota Nanas -->
+                <path d="M55,55 L35,10 L55,35 L70,0 L85,35 L105,10 L85,55 Z" fill="#16A34A"/>
+                <!-- Badan Menara Nanas -->
+                <rect x="35" y="50" width="70" height="130" rx="30" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+                <!-- Pola Wajik Nanas -->
+                <path d="M45,75 L70,100 L95,75 M45,105 L70,130 L95,105 M45,135 L70,160 L95,135" fill="none" stroke="#D97706" stroke-width="3"/>
+                <!-- Jendela Istana -->
+                <rect x="60" y="85" width="20" height="28" rx="10" fill="#7E22CE"/>
+            </g>
+
+            <!-- Istana Utama Nanas di Kanan -->
+            <g transform="translate(1150, 75)">
+                <!-- Daun Mahkota Besar -->
+                <path d="M70,65 L40,10 L68,42 L90,0 L112,42 L140,10 L110,65 Z" fill="#15803D"/>
+                <!-- Badan Istana Utama -->
+                <rect x="40" y="60" width="100" height="160" rx="42" fill="#FBBF24" stroke="#B45309" stroke-width="3"/>
+                <path d="M55,90 L90,125 L125,90 M55,125 L90,160 L125,125 M55,160 L90,195 L125,160" fill="none" stroke="#D97706" stroke-width="3"/>
+                <!-- Pintu Gerbang Ungu Kerajaan -->
+                <path d="M72,220 L72,175 A18,18 0 0,1 108,175 L108,220 Z" fill="#6B21A8"/>
+                <!-- Bendera Kerajaan -->
+                <line x1="90" y1="0" x2="90" y2="-25" stroke="#92400E" stroke-width="3"/>
+                <polygon points="90,-25 120,-17 90,-10" fill="#EC4899"/>
+            </g>
+
+            <!-- Pohon Kelapa / Tropis -->
+            <g transform="translate(260, 180)">
+                <path d="M15,90 Q20,45 10,10" stroke="#92400E" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <path d="M10,10 Q-15,5 -25,20 M10,10 Q35,5 45,20 M10,10 Q-10,-10 -20,-5 M10,10 Q30,-10 40,-5" stroke="#16A34A" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Kontainer Utama Aplikasi -->
+    <div class="relative z-10 max-w-3xl mx-auto px-4 py-6 md:py-8 min-h-screen flex flex-col justify-between">
+        
+        <!-- Header Bar -->
+        <header class="flex items-center justify-between bg-white/90 backdrop-blur-md border-4 border-amber-400 rounded-3xl px-4 py-3 shadow-lg mb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 rounded-2xl pineapple-pattern border-2 border-amber-600 flex items-center justify-center text-2xl shadow-inner">
+                    🍍
+                </div>
+                <div>
+                    <h1 class="font-display text-lg md:text-xl font-bold text-amber-800 leading-tight">Kerajaan Nanas</h1>
+                    <p class="text-xs font-bold text-emerald-700">ASAS Bahasa Inggris • Kelas 4</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Tombol Suara -->
+                <button id="soundToggleBtn" onclick="toggleSound()" title="Suara Efek" class="p-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-800 transition">
+                    <span id="soundIcon" class="text-lg">🔊</span>
+                </button>
+                <!-- Tombol Keluar / Beranda saat kuis berjalan -->
+                <button id="homeBtn" onclick="confirmReturnHome()" class="hidden px-3 py-2 rounded-2xl bg-purple-100 hover:bg-purple-200 border-2 border-purple-300 text-purple-800 font-bold text-xs md:text-sm transition">
+                    🏰 Menu
+                </button>
+            </div>
+        </header>
+
+        <!-- LAYAR 1: HALAMAN AWAL (START SCREEN) -->
+        <main id="startScreen" class="my-auto bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-3xl p-6 md:p-8 shadow-2xl text-center animate-pop">
+            <div class="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-300 text-amber-800 px-4 py-1.5 rounded-full text-sm font-extrabold mb-4">
+                <span>👑</span> MISI PENJAGA ISTANA NANAS <span>🏰</span>
+            </div>
+
+            <div class="text-6xl md:text-7xl mb-3 animate-float">🍍👑</div>
+            
+            <h2 class="font-display text-2xl md:text-4xl font-bold text-slate-800 mb-2">
+                Petualangan Kuis ASAS<br>
+                <span class="text-amber-600">Bahasa Inggris Kelas 4</span>
+            </h2>
+            
+            <p class="text-slate-600 font-semibold max-w-xl mx-auto mb-6 text-sm md:text-base">
+                Selamat datang di <strong class="text-amber-700">Kerajaan Nanas</strong>! Jawab <strong class="text-purple-700">60 soal ujian</strong> untuk mengumpulkan Koin Nanas Emas dan meraih gelar bangsawan tertinggi!
+            </p>
+
+            <!-- Daftar 4 Materi Kisi-Kisi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto mb-6">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-start gap-3">
+                    <span class="text-2xl">🛋️</span>
+                    <div>
+                        <h3 class="font-bold text-amber-900 text-sm">1. Benda-benda di Rumah</h3>
+                        <p class="text-xs text-slate-600">Kamar, ruang tamu, dapur, & kamar mandi (15 Soal)</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 flex items-start gap-3">
+                    <span class="text-2xl">🧹</span>
+                    <div>
+                        <h3 class="font-bold text-emerald-900 text-sm">2. Kegiatan Sehari-hari</h3>
+                        <p class="text-xs text-slate-600">Aktivitas rutin di rumah dalam B. Inggris (15 Soal)</p>
+                    </div>
+                </div>
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3 flex items-start gap-3">
+                    <span class="text-2xl">📦</span>
+                    <div>
+                        <h3 class="font-bold text-purple-900 text-sm">3. Preposisi Tempat</h3>
+                        <p class="text-xs text-slate-600">On, in, under, beside, between, dll. (15 Soal)</p>
+                    </div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 flex items-start gap-3">
+                    <span class="text-2xl">📝</span>
+                    <div>
+                        <h3 class="font-bold text-sky-900 text-sm">4. Terjemahan Kalimat</h3>
+                        <p class="text-xs text-slate-600">Menerjemahkan kalimat preposisi tempat (15 Soal)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilihan Mode Urutan Soal -->
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 max-w-lg mx-auto mb-6">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Urutan 60 Soal:</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="orderMode" value="sequential" checked class="peer hidden">
+                        <div class="p-3 rounded-xl border-2 border-slate-300 bg-white peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-900 font-bold text-sm transition">
+                            📚 Urut Per Materi<br>
+                            <span class="text-xs font-normal text-slate-500">Soal 1 sampai 60</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="orderMode" value="shuffled" class="peer hidden">
+                        <div class="p-3 rounded-xl border-2 border-slate-300 bg-white peer-checked:border-purple-500 peer-checked:bg-purple-50 peer-checked:text-purple-900 font-bold text-sm transition">
+                            🎲 Acak Semua Soal<br>
+                            <span class="text-xs font-normal text-slate-500">Tantangan campuran</span>
+                        </div>
+                    </label>
+                </div>
+                <p class="text-xs text-emerald-700 font-bold mt-2.5">
+                    ✨ Pilihan ganda (A, B, C, D) otomatis diacak di setiap soal!
+                </p>
+            </div>
+
+            <button onclick="startQuiz()" class="btn-royal w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-display text-xl font-bold tracking-wide shadow-lg">
+                🚀 Mulai Petualangan (60 Soal)
+            </button>
+        </main>
+
+        <!-- LAYAR 2: ARENA KUIS (QUIZ SCREEN) -->
+        <main id="quizScreen" class="hidden my-auto flex-col gap-4">
+            <!-- Panel Status: Progres, Nomor Soal, Koin Skor -->
+            <div class="bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-3xl p-4 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-purple-600 text-white font-display font-bold px-3.5 py-1 rounded-xl text-sm md:text-base shadow">
+                            Soal <span id="qNumber">1</span> / 60
+                        </span>
+                        <span id="categoryBadge" class="bg-amber-100 border border-amber-300 text-amber-800 font-bold px-3 py-1 rounded-xl text-xs md:text-sm">
+                            🛋️ Benda di Rumah
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 border-2 border-emerald-300 px-3 py-1 rounded-xl flex items-center gap-1.5">
+                            <span class="text-base">🍍</span>
+                            <span class="font-extrabold text-emerald-800 text-sm md:text-base"><span id="correctCount">0</span> Benar</span>
+                        </div>
+                        <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-xl flex items-center gap-1.5">
+                            <span class="text-base">⭐</span>
+                            <span class="font-extrabold text-amber-800 text-sm md:text-base">Nilai: <span id="currentScore">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bar Progres Kerajaan -->
+                <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden border border-slate-300 p-0.5">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 rounded-full transition-all duration-300" style="width: 1.66%;"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Pertanyaan & Pilihan Jawaban -->
+            <div id="questionCard" class="bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-3xl p-5 md:p-7 shadow-xl animate-pop">
+                <!-- Ilustrasi / Petunjuk Soal -->
+                <div class="flex items-center justify-between mb-3">
+                    <span id="questionTopicHint" class="text-xs font-extrabold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-lg border border-purple-200">
+                        Materi 1: Rooms in the House
+                    </span>
+                    <span id="questionEmoji" class="text-3xl md:text-4xl">🛏️</span>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <h2 id="questionText" class="font-display text-xl md:text-2xl font-bold text-slate-800 leading-snug mb-6">
+                    Memuat pertanyaan...
+                </h2>
+
+                <!-- 4 Pilihan Ganda (A, B, C, D diacak setiap soal) -->
+                <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Tombol opsi dirender oleh JavaScript -->
+                </div>
+
+                <!-- Kotak Umpan Balik (Feedback) Setelah Menjawab -->
+                <div id="feedbackBox" class="hidden mt-6 p-4 rounded-2xl border-2 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span id="feedbackIcon" class="text-3xl">🎉</span>
+                            <div>
+                                <h3 id="feedbackTitle" class="font-display font-bold text-lg">Hebat! Jawabanmu Benar!</h3>
+                                <p id="feedbackExplanation" class="text-sm font-semibold mt-0.5">Penjelasan singkat muncul di sini.</p>
+                            </div>
+                        </div>
+                        <button id="nextBtn" onclick="nextQuestion()" class="btn-royal shrink-0 px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-display font-bold text-base shadow-md">
+                            Soal Berikutnya ➡️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- LAYAR 3: HASIL AKHIR & SERTIFIKAT KERAJAAN NANAS (RESULT SCREEN) -->
+        <main id="resultScreen" class="hidden my-auto bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-3xl p-6 md:p-8 shadow-2xl text-center animate-pop">
+            <div id="rankBadgeEmoji" class="text-6xl md:text-7xl mb-2 animate-float">👑🍍</div>
+            <span class="inline-block bg-purple-100 border-2 border-purple-300 text-purple-800 font-extrabold px-4 py-1 rounded-full text-xs md:text-sm mb-2">
+                GELAR KERAJAAN NANAS
+            </span>
+            <h2 id="rankTitle" class="font-display text-2xl md:text-4xl font-bold text-amber-700 mb-2">
+                Raja / Ratu Nanas Agung!
+            </h2>
+            <p id="rankMessage" class="text-slate-600 font-semibold max-w-lg mx-auto mb-6 text-sm md:text-base">
+                Luar biasa! Kamu telah menaklukkan seluruh 60 soal ASAS Bahasa Inggris Kelas 4 dengan gemilang!
+            </p>
+
+            <!-- Kartu Statistik Nilai -->
+            <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-6">
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-amber-800 uppercase">Nilai Akhir</p>
+                    <p id="finalScore100" class="font-display text-3xl md:text-4xl font-bold text-amber-600 mt-1">100</p>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-emerald-800 uppercase">Jawaban Benar</p>
+                    <p class="font-display text-2xl md:text-3xl font-bold text-emerald-600 mt-1"><span id="finalCorrect">60</span><span class="text-base text-emerald-700">/60</span></p>
+                </div>
+                <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-rose-800 uppercase">Perlu Belajar</p>
+                    <p id="finalWrong" class="font-display text-2xl md:text-3xl font-bold text-rose-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Rincian Per Materi -->
+            <div id="categoryBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto text-left mb-6">
+                <!-- Diisi oleh JS -->
+            </div>
+
+            <!-- Tombol Aksi Akhir -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="restartQuiz()" class="btn-royal px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-display font-bold text-lg">
+                    🔄 Main Lagi (Acak Pilihan)
+                </button>
+                <button id="reviewMissedBtn" onclick="toggleMissedReview()" class="hidden btn-royal px-6 py-3.5 rounded-2xl bg-purple-600 text-white font-display font-bold text-lg">
+                    📖 Lihat Soal yang Salah (<span id="missedCountBtn">0</span>)
+                </button>
+            </div>
+
+            <!-- Daftar Review Soal yang Salah (Jika ada) -->
+            <div id="missedListContainer" class="hidden mt-6 text-left max-w-2xl mx-auto bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-4 max-h-80 overflow-y-auto">
+                <h3 class="font-display font-bold text-rose-800 text-lg mb-3">📌 Catatan Belajar (Soal yang Masih Keliru):</h3>
+                <div id="missedItems" class="space-y-3"></div>
+            </div>
+        </main>
+
+        <!-- Modal Konfirmasi Kembali ke Menu (Pengganti confirm()) -->
+        <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white border-4 border-amber-400 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl animate-pop">
+                <div class="text-5xl mb-2">🍍❓</div>
+                <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Kembali ke Menu Utama?</h3>
+                <p class="text-sm text-slate-600 font-semibold mb-5">Progres kuis saat ini akan diulang dari awal jika kamu kembali ke menu utama.</p>
+                <div class="flex gap-3 justify-center">
+                    <button onclick="closeConfirmModal()" class="btn-royal flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold">
+                        Lanjut Kuis
+                    </button>
+                    <button onclick="goToHome()" class="btn-royal flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-bold">
+                        Ya, Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs font-bold text-slate-700/80 mt-4 py-2">
+            🍍 Kerajaan Nanas EduGame • Latihan ASAS Bahasa Inggris Kelas 4 SD
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * BANK SOAL LENGKAP: 60 SOAL ASAS BAHASA INGGRIS KELAS 4
+         * Terdiri dari 4 topik utama (masing-masing 15 soal):
+         * 1. Benda-benda di kamar tidur, ruang tamu, dapur, & kamar mandi (15 soal)
+         * 2. Kegiatan sehari-hari di rumah (15 soal)
+         * 3. Preposisi tempat dalam Bahasa Inggris (15 soal)
+         * 4. Menerjemahkan kalimat sederhana tentang preposisi tempat (15 soal)
+         */
+        const QUESTION_BANK = [
+            // =========================================================================
+            // MATERI 1: BENDA-BENDA DI KAMAR, RUANG TAMU, DAPUR, & KAMAR MANDI (1 - 15)
+            // =========================================================================
+            {
+                id: 1,
+                category: "Benda di Rumah",
+                catIcon: "🛏️",
+                topicHint: "Materi 1: Things in the Bedroom",
+                question: "We put our head on a ... when we sleep in the bedroom.",
+                options: ["Pillow", "Stove", "Dipper", "Sofa"],
+                answer: "Pillow",
+                explanation: "'Pillow' artinya bantal, digunakan untuk menyangga kepala saat tidur di kamar."
+            },
+            {
+                id: 2,
+                category: "Benda di Rumah",
+                catIcon: "🛏️",
+                topicHint: "Materi 1: Things in the Bedroom",
+                question: "It is very cold at night. Rani covers her body with a thick ....",
+                options: ["Blanket", "Frying pan", "Toothbrush", "Doormat"],
+                answer: "Blanket",
+                explanation: "'Blanket' artinya selimut untuk menghangatkan tubuh saat malam dingin."
+            },
+            {
+                id: 3,
+                category: "Benda di Rumah",
+                catIcon: "👗",
+                topicHint: "Materi 1: Things in the Bedroom",
+                question: "Mother keeps our clean clothes neatly inside the ....",
+                options: ["Wardrobe", "Refrigerator", "Bathtub", "Sink"],
+                answer: "Wardrobe",
+                explanation: "'Wardrobe' adalah lemari pakaian yang biasanya berada di kamar tidur."
+            },
+            {
+                id: 4,
+                category: "Benda di Rumah",
+                catIcon: "🛏️",
+                topicHint: "Materi 1: Things in the Bedroom",
+                question: "Budi hugs a long soft ... beside his pillow on the bed.",
+                options: ["Bolster", "Mirror", "Bucket", "Spoon"],
+                answer: "Bolster",
+                explanation: "'Bolster' dalam bahasa Inggris berarti guling."
+            },
+            {
+                id: 5,
+                category: "Benda di Rumah",
+                catIcon: "🛋️",
+                topicHint: "Materi 1: Things in the Living Room",
+                question: "Guests sit comfortably on the big ... in the living room.",
+                options: ["Sofa", "Stove", "Pillow", "Towel"],
+                answer: "Sofa",
+                explanation: "'Sofa' adalah kursi empuk panjang di ruang tamu (living room)."
+            },
+            {
+                id: 6,
+                category: "Benda di Rumah",
+                catIcon: "📺",
+                topicHint: "Materi 1: Things in the Living Room",
+                question: "My family watches news and cartoons on the ... in the living room.",
+                options: ["Television", "Wardrobe", "Frying pan", "Soap"],
+                answer: "Television",
+                explanation: "'Television' (TV) diletakkan di ruang tamu untuk menonton bersama keluarga."
+            },
+            {
+                id: 7,
+                category: "Benda di Rumah",
+                catIcon: "🏺",
+                topicHint: "Materi 1: Things in the Living Room",
+                question: "There are beautiful roses inside the ... on the living room table.",
+                options: ["Vase", "Pillow", "Ladle", "Toothpaste"],
+                answer: "Vase",
+                explanation: "'Vase' artinya vas bunga untuk menaruh bunga hias di atas meja ruang tamu."
+            },
+            {
+                id: 8,
+                category: "Benda di Rumah",
+                catIcon: "🕒",
+                topicHint: "Materi 1: Things in the Living Room",
+                question: "We look at the ... on the wall to know what time it is.",
+                options: ["Clock", "Blanket", "Plate", "Shampoo"],
+                answer: "Clock",
+                explanation: "'Clock' artinya jam dinding untuk melihat waktu."
+            },
+            {
+                id: 9,
+                category: "Benda di Rumah",
+                catIcon: "🍳",
+                topicHint: "Materi 1: Things in the Kitchen",
+                question: "Mother cooks fried rice using a ... on the stove.",
+                options: ["Frying pan", "Bolster", "Towel", "Sofa"],
+                answer: "Frying pan",
+                explanation: "'Frying pan' artinya wajan penggorengan yang digunakan di dapur."
+            },
+            {
+                id: 10,
+                category: "Benda di Rumah",
+                catIcon: "🧊",
+                topicHint: "Materi 1: Things in the Kitchen",
+                question: "We keep cold water, milk, and fruits fresh inside the ....",
+                options: ["Refrigerator", "Wardrobe", "Bookshelf", "Bathtub"],
+                answer: "Refrigerator",
+                explanation: "'Refrigerator' adalah kulkas / lemari es di dapur."
+            },
+            {
+                id: 11,
+                category: "Benda di Rumah",
+                catIcon: "🔥",
+                topicHint: "Materi 1: Things in the Kitchen",
+                question: "In the kitchen, we turn on the ... to boil water and cook soup.",
+                options: ["Stove", "Television", "Pillow", "Comb"],
+                answer: "Stove",
+                explanation: "'Stove' berarti kompor yang digunakan untuk memasak di dapur."
+            },
+            {
+                id: 12,
+                category: "Benda di Rumah",
+                catIcon: "🥄",
+                topicHint: "Materi 1: Things in the Kitchen",
+                question: "We need a ... and a fork to eat noodles or rice.",
+                options: ["Spoon", "Soap", "Pillow", "Curtain"],
+                answer: "Spoon",
+                explanation: "'Spoon' artinya sendok, pasangan dari 'fork' (garpu)."
+            },
+            {
+                id: 13,
+                category: "Benda di Rumah",
+                catIcon: "🧼",
+                topicHint: "Materi 1: Things in the Bathroom",
+                question: "After taking a bath, Siti dries her wet body with a clean ....",
+                options: ["Towel", "Blanket", "Knife", "Carpet"],
+                answer: "Towel",
+                explanation: "'Towel' adalah handuk untuk mengeringkan tubuh setelah mandi."
+            },
+            {
+                id: 14,
+                category: "Benda di Rumah",
+                catIcon: "🪥",
+                topicHint: "Materi 1: Things in the Bathroom",
+                question: "We put toothpaste on a ... to clean our teeth every morning.",
+                options: ["Toothbrush", "Frying pan", "Spoon", "Remote"],
+                answer: "Toothbrush",
+                explanation: "'Toothbrush' artinya sikat gigi yang ada di kamar mandi."
+            },
+            {
+                id: 15,
+                category: "Benda di Rumah",
+                catIcon: "🚿",
+                topicHint: "Materi 1: Things in the Bathroom",
+                question: "In an Indonesian bathroom, we use a ... to scoop water from the tub.",
+                options: ["Dipper", "Plate", "Bolster", "Vase"],
+                answer: "Dipper",
+                explanation: "'Dipper' artinya gayung untuk mengambil air di kamar mandi."
+            },
+
+            // =========================================================================
+            // MATERI 2: KEGIATAN SEHARI-HARI DI RUMAH / DAILY ACTIVITIES (16 - 30)
+            // =========================================================================
+            {
+                id: 16,
+                category: "Kegiatan di Rumah",
+                catIcon: "🧹",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "The floor is dusty. Dina uses a broom to ... the floor.",
+                options: ["Sweep", "Cook", "Wash", "Sleep"],
+                answer: "Sweep",
+                explanation: "'Sweep the floor' artinya menyapu lantai menggunakan sapu (broom)."
+            },
+            {
+                id: 17,
+                category: "Kegiatan di Rumah",
+                catIcon: "🪣",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "After sweeping, Rudi uses water and a mop to ... the floor.",
+                options: ["Mop", "Read", "Watch", "Water"],
+                answer: "Mop",
+                explanation: "'Mop the floor' artinya mengepel lantai agar bersih dan wangi."
+            },
+            {
+                id: 18,
+                category: "Kegiatan di Rumah",
+                catIcon: "🍽️",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "After dinner, Ayu helps her mother ... the dirty dishes in the sink.",
+                options: ["Wash", "Make", "Sweep", "Dry"],
+                answer: "Wash",
+                explanation: "'Wash the dishes' artinya mencuci piring kotor setelah makan."
+            },
+            {
+                id: 19,
+                category: "Kegiatan di Rumah",
+                catIcon: "🌻",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "Every afternoon, grandmother uses a watering can to ... the flowers in the garden.",
+                options: ["Water", "Cook", "Iron", "Comb"],
+                answer: "Water",
+                explanation: "'Water the flowers' artinya menyiram bunga-bunga di taman."
+            },
+            {
+                id: 20,
+                category: "Kegiatan di Rumah",
+                catIcon: "🛏️",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "When Edo wakes up in the morning, he folds his blanket to ... the bed.",
+                options: ["Make", "Wash", "Sweep", "Fry"],
+                answer: "Make",
+                explanation: "'Make the bed' adalah ungkapan bahasa Inggris untuk merapikan tempat tidur."
+            },
+            {
+                id: 21,
+                category: "Kegiatan di Rumah",
+                catIcon: "📚",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "In the evening, Lani sits at her desk to ... her school lessons.",
+                options: ["Study", "Mop", "Shower", "Sweep"],
+                answer: "Study",
+                explanation: "'Study' artinya belajar pelajaran sekolah di meja belajar."
+            },
+            {
+                id: 22,
+                category: "Kegiatan di Rumah",
+                catIcon: "🍳",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "Mother is in the kitchen. She wants to ... breakfast for the family.",
+                options: ["Cook", "Water", "Brush", "Sleep"],
+                answer: "Cook",
+                explanation: "'Cook breakfast' artinya memasak sarapan di dapur."
+            },
+            {
+                id: 23,
+                category: "Kegiatan di Rumah",
+                catIcon: "🛁",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "Before going to school, we ... in the bathroom so our body is fresh.",
+                options: ["Take a bath", "Watch TV", "Wash dishes", "Sweep the yard"],
+                answer: "Take a bath",
+                explanation: "'Take a bath' artinya mandi."
+            },
+            {
+                id: 24,
+                category: "Kegiatan di Rumah",
+                catIcon: "🪥",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "Don't forget to ... your teeth before going to bed at night.",
+                options: ["Brush", "Mop", "Cook", "Water"],
+                answer: "Brush",
+                explanation: "'Brush your teeth' artinya menggosok gigi."
+            },
+            {
+                id: 25,
+                category: "Kegiatan di Rumah",
+                catIcon: "👕",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "After washing clothes, mother hangs them under the sun to ... the clothes.",
+                options: ["Dry", "Eat", "Read", "Sweep"],
+                answer: "Dry",
+                explanation: "'Dry the clothes' artinya menjemur atau mengeringkan pakaian."
+            },
+            {
+                id: 26,
+                category: "Kegiatan di Rumah",
+                catIcon: "🪟",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "Father uses a wet cloth to ... the dusty glass windows.",
+                options: ["Clean", "Cook", "Sleep", "Drink"],
+                answer: "Clean",
+                explanation: "'Clean the windows' artinya membersihkan kaca jendela."
+            },
+            {
+                id: 27,
+                category: "Kegiatan di Rumah",
+                catIcon: "📺",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "On Sunday morning, Beni and his brother ... cartoons in the living room.",
+                options: ["Watch", "Wash", "Water", "Sweep"],
+                answer: "Watch",
+                explanation: "'Watch' artinya menonton (televisi / kartun)."
+            },
+            {
+                id: 28,
+                category: "Kegiatan di Rumah",
+                catIcon: "🗑️",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "The trash bin is full. Andi helps his father ... the rubbish.",
+                options: ["Take out", "Cook", "Read", "Sleep"],
+                answer: "Take out",
+                explanation: "'Take out the rubbish' artinya membuang/mengeluarkan sampah ke tempat sampah luar."
+            },
+            {
+                id: 29,
+                category: "Kegiatan di Rumah",
+                catIcon: "👔",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "Mother uses a hot iron to ... our school uniforms so they look neat.",
+                options: ["Iron", "Water", "Brush", "Mop"],
+                answer: "Iron",
+                explanation: "'Iron' sebagai kata kerja berarti menyetrika pakaian."
+            },
+            {
+                id: 30,
+                category: "Kegiatan di Rumah",
+                catIcon: "🐕",
+                topicHint: "Materi 2: Daily Activities at Home",
+                question: "Every morning, Sinta gives food to ... her pet cat at home.",
+                options: ["Feed", "Mop", "Sweep", "Read"],
+                answer: "Feed",
+                explanation: "'Feed' artinya memberi makan hewan peliharaan."
+            },
+
+            // =========================================================================
+            // MATERI 3: PREPOSISI TEMPAT DALAM BAHASA INGGRIS (31 - 45)
+            // =========================================================================
+            {
+                id: 31,
+                category: "Preposisi Tempat",
+                catIcon: "📦",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "What is the English word for 'di atas (menempel pada permukaan)'?",
+                options: ["On", "Under", "In", "Behind"],
+                answer: "On",
+                explanation: "'On' berarti di atas dan menyentuh permukaan benda (contoh: on the table)."
+            },
+            {
+                id: 32,
+                category: "Preposisi Tempat",
+                catIcon: "📦",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "What is the English word for 'di bawah'?",
+                options: ["Under", "Above", "Beside", "Between"],
+                answer: "Under",
+                explanation: "'Under' berarti di bawah suatu benda (contoh: under the chair)."
+            },
+            {
+                id: 33,
+                category: "Preposisi Tempat",
+                catIcon: "📦",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "What is the English word for 'di dalam'?",
+                options: ["In", "On", "Next to", "In front of"],
+                answer: "In",
+                explanation: "'In' berarti di dalam ruangan atau wadah tertutup (contoh: in the box)."
+            },
+            {
+                id: 34,
+                category: "Preposisi Tempat",
+                catIcon: "📦",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "What is the English word for 'di samping / di sebelah'?",
+                options: ["Beside", "Under", "Behind", "In"],
+                answer: "Beside",
+                explanation: "'Beside' (atau 'next to') berarti di samping / di sebelah."
+            },
+            {
+                id: 35,
+                category: "Preposisi Tempat",
+                catIcon: "📦",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "What is the English word for 'di antara (dua benda)'?",
+                options: ["Between", "Above", "Under", "In front of"],
+                answer: "Between",
+                explanation: "'Between' berarti di antara dua benda atau dua tempat."
+            },
+            {
+                id: 36,
+                category: "Preposisi Tempat",
+                catIcon: "📦",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "What is the English word for 'di belakang'?",
+                options: ["Behind", "In front of", "On", "Beside"],
+                answer: "Behind",
+                explanation: "'Behind' artinya di belakang sesuatu."
+            },
+            {
+                id: 37,
+                category: "Preposisi Tempat",
+                catIcon: "📦",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "What is the English word for 'di depan'?",
+                options: ["In front of", "Behind", "Under", "Between"],
+                answer: "In front of",
+                explanation: "'In front of' berarti di depan sesuatu."
+            },
+            {
+                id: 38,
+                category: "Preposisi Tempat",
+                catIcon: "💡",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "The ceiling lamp hangs ... the dining table (tidak menempel meja).",
+                options: ["Above", "In", "Under", "Behind"],
+                answer: "Above",
+                explanation: "'Above' berarti di atas tetapi posisinya lebih tinggi dan tidak menempel."
+            },
+            {
+                id: 39,
+                category: "Preposisi Tempat",
+                catIcon: "🍎",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "Mother puts fresh apples ... the basket.",
+                options: ["In", "Under", "Behind", "Between"],
+                answer: "In",
+                explanation: "Apel diletakkan di dalam keranjang, sehingga menggunakan 'in'."
+            },
+            {
+                id: 40,
+                category: "Preposisi Tempat",
+                catIcon: "🛏️",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "The small table with a night lamp is ... the bed.",
+                options: ["Next to", "In", "Under", "Above"],
+                answer: "Next to",
+                explanation: "'Next to' memiliki arti yang sama dengan 'beside', yaitu di sebelah / di samping."
+            },
+            {
+                id: 41,
+                category: "Preposisi Tempat",
+                catIcon: "📺",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "When we watch TV, we sit ... the television.",
+                options: ["In front of", "Behind", "Under", "In"],
+                answer: "In front of",
+                explanation: "Saat menonton TV, kita duduk di depan (in front of) televisi."
+            },
+            {
+                id: 42,
+                category: "Preposisi Tempat",
+                catIcon: "🐱",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "The shy kitten is hiding ... the big sofa so nobody sees it.",
+                options: ["Behind", "On", "Above", "In front of"],
+                answer: "Behind",
+                explanation: "Bersembunyi di balik/di belakang sofa menggunakan kata 'behind'."
+            },
+            {
+                id: 43,
+                category: "Preposisi Tempat",
+                catIcon: "👟",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "Dodi puts his shoes ... the bed before sleeping.",
+                options: ["Under", "In", "Between", "Above"],
+                answer: "Under",
+                explanation: "Sepatu diletakkan di kolong / di bawah tempat tidur ('under the bed')."
+            },
+            {
+                id: 44,
+                category: "Preposisi Tempat",
+                catIcon: "🏠",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "The kitchen is ... the living room and the bathroom.",
+                options: ["Between", "On", "Under", "In"],
+                answer: "Between",
+                explanation: "Karena diapit oleh dua ruangan (living room dan bathroom), gunakan 'between'."
+            },
+            {
+                id: 45,
+                category: "Preposisi Tempat",
+                catIcon: "🖼️",
+                topicHint: "Materi 3: Prepositions of Place",
+                question: "There is a beautiful painting hanging ... the wall.",
+                options: ["On", "Under", "In", "Between"],
+                answer: "On",
+                explanation: "Benda yang menempel pada dinding menggunakan preposisi 'on' (on the wall)."
+            },
+
+            // =========================================================================
+            // MATERI 4: MENERJEMAHKAN KALIMAT TENTANG PREPOSISI TEMPAT (46 - 60)
+            // =========================================================================
+            {
+                id: 46,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Buku itu ada di atas meja.'",
+                options: [
+                    "The book is on the table.",
+                    "The book is under the table.",
+                    "The book is in the table.",
+                    "The book is behind the table."
+                ],
+                answer: "The book is on the table.",
+                explanation: "'Buku itu' = The book, 'di atas' = on, 'meja' = the table."
+            },
+            {
+                id: 47,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Kucing itu ada di bawah kursi.'",
+                options: [
+                    "The cat is under the chair.",
+                    "The cat is on the chair.",
+                    "The cat is beside the chair.",
+                    "The cat is in front of the chair."
+                ],
+                answer: "The cat is under the chair.",
+                explanation: "'Di bawah kursi' dalam bahasa Inggris adalah 'under the chair'."
+            },
+            {
+                id: 48,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Pensil-pensil itu ada di dalam kotak pensil.'",
+                options: [
+                    "The pencils are in the pencil case.",
+                    "The pencils are on the pencil case.",
+                    "The pencils are under the pencil case.",
+                    "The pencils are behind the pencil case."
+                ],
+                answer: "The pencils are in the pencil case.",
+                explanation: "'Di dalam kotak pensil' = 'in the pencil case'. Karena pensilnya jamak, memakai 'are'."
+            },
+            {
+                id: 49,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Lampu itu ada di samping tempat tidur.'",
+                options: [
+                    "The lamp is beside the bed.",
+                    "The lamp is under the bed.",
+                    "The lamp is in the bed.",
+                    "The lamp is between the bed."
+                ],
+                answer: "The lamp is beside the bed.",
+                explanation: "'Di samping tempat tidur' diterjemahkan menjadi 'beside the bed'."
+            },
+            {
+                id: 50,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Bola itu ada di antara dua kotak.'",
+                options: [
+                    "The ball is between two boxes.",
+                    "The ball is behind two boxes.",
+                    "The ball is under two boxes.",
+                    "The ball is on two boxes."
+                ],
+                answer: "The ball is between two boxes.",
+                explanation: "'Di antara dua kotak' = 'between two boxes'."
+            },
+            {
+                id: 51,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Sapu itu ada di belakang pintu.'",
+                options: [
+                    "The broom is behind the door.",
+                    "The broom is in front of the door.",
+                    "The broom is on the door.",
+                    "The broom is under the door."
+                ],
+                answer: "The broom is behind the door.",
+                explanation: "'Sapu' = broom, 'di belakang pintu' = behind the door."
+            },
+            {
+                id: 52,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Sofa itu ada di depan televisi.'",
+                options: [
+                    "The sofa is in front of the television.",
+                    "The sofa is behind the television.",
+                    "The sofa is under the television.",
+                    "The sofa is in the television."
+                ],
+                answer: "The sofa is in front of the television.",
+                explanation: "'Di depan televisi' = 'in front of the television'."
+            },
+            {
+                id: 53,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Bantal itu ada di atas tempat tidur.'",
+                options: [
+                    "The pillow is on the bed.",
+                    "The pillow is under the bed.",
+                    "The pillow is beside the bed.",
+                    "The pillow is behind the bed."
+                ],
+                answer: "The pillow is on the bed.",
+                explanation: "'Bantal' = pillow, 'di atas tempat tidur' = on the bed."
+            },
+            {
+                id: 54,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Susu itu ada di dalam kulkas.'",
+                options: [
+                    "The milk is in the refrigerator.",
+                    "The milk is on the refrigerator.",
+                    "The milk is under the refrigerator.",
+                    "The milk is beside the refrigerator."
+                ],
+                answer: "The milk is in the refrigerator.",
+                explanation: "'Susu' = milk, 'di dalam kulkas' = in the refrigerator."
+            },
+            {
+                id: 55,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Indonesia: 'The towel is behind the bathroom door.'",
+                options: [
+                    "Handuk itu ada di belakang pintu kamar mandi.",
+                    "Handuk itu ada di depan pintu kamar mandi.",
+                    "Handuk itu ada di bawah pintu kamar mandi.",
+                    "Handuk itu ada di atas pintu kamar mandi."
+                ],
+                answer: "Handuk itu ada di belakang pintu kamar mandi.",
+                explanation: "'Towel' = handuk, 'behind' = di belakang, 'bathroom door' = pintu kamar mandi."
+            },
+            {
+                id: 56,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Indonesia: 'The frying pan is on the stove.'",
+                options: [
+                    "Wajan penggorengan itu ada di atas kompor.",
+                    "Wajan penggorengan itu ada di bawah kompor.",
+                    "Wajan penggorengan itu ada di dalam kompor.",
+                    "Wajan penggorengan itu ada di samping kompor."
+                ],
+                answer: "Wajan penggorengan itu ada di atas kompor.",
+                explanation: "'Frying pan' = wajan, 'on the stove' = di atas kompor."
+            },
+            {
+                id: 57,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Vas bunga itu ada di antara gelas dan piring.'",
+                options: [
+                    "The vase is between the glass and the plate.",
+                    "The vase is behind the glass and the plate.",
+                    "The vase is under the glass and the plate.",
+                    "The vase is in the glass and the plate."
+                ],
+                answer: "The vase is between the glass and the plate.",
+                explanation: "'Di antara gelas dan piring' = 'between the glass and the plate'."
+            },
+            {
+                id: 58,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Jam dinding itu ada di atas sofa.'",
+                options: [
+                    "The clock is above the sofa.",
+                    "The clock is under the sofa.",
+                    "The clock is in the sofa.",
+                    "The clock is between the sofa."
+                ],
+                answer: "The clock is above the sofa.",
+                explanation: "Jam dinding menggantung di dinding bagian atas sofa (tidak menempel sofa), memakai 'above'."
+            },
+            {
+                id: 59,
+                category: "Terjemahan Kalimat",
+                catIcon: "📝",
+                topicHint: "Materi 4: Translating Sentences",
+                question: "Terjemahkan ke Bahasa Inggris: 'Sendok itu ada di samping mangkuk.'",
+                options: [
+                    "The spoon is next to the bowl.",
+                    "The spoon is under the bowl.",
+                    "The spoon is behind the bowl.",
+                    "The spoon is above the bowl."
+                ],
+                answer: "The spoon is next to the bowl.",
+                explanation: "'Next to' berarti di samping/sebelah, dan 'bowl' berarti mangkuk."
+            },
+            {
+                id: 60,
+                category: "Terjemahan Kalimat",
+                catIcon: "👑",
+                topicHint: "Materi 4: Translating Sentences (Final Boss!)",
+                question: "Terjemahkan ke Bahasa Inggris: 'Nanas emas itu ada di dalam istana kerajaan.'",
+                options: [
+                    "The golden pineapple is in the royal castle.",
+                    "The golden pineapple is under the royal castle.",
+                    "The golden pineapple is behind the royal castle.",
+                    "The golden pineapple is between the royal castle."
+                ],
+                answer: "The golden pineapple is in the royal castle.",
+                explanation: "Selamat! 'Di dalam istana kerajaan' = 'in the royal castle'."
+            }
+        ];
+
+        // =========================================================================
+        // STATE PERMAINAN & EFEK SUARA (WEB AUDIO API)
+        // =========================================================================
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let isAnswered = false;
+        let soundEnabled = true;
+        let missedQuestions = [];
+        let categoryStats = {};
+        let selectedOrderMode = "sequential";
+
+        // Audio Context untuk efek suara ceria tanpa file eksternal
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    // Nada arpeggio naik ceria (C5 - E5 - G5)
+                    const notes = [523.25, 659.25, 783.99];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.15, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.26);
+                    });
+                } else if (type === 'wrong') {
+                    // Nada lembut turun (G3 - Eb3)
+                    const notes = [196.00, 155.56];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.18, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.28);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.3);
+                    });
+                } else if (type === 'fanfare') {
+                    // Fanfare kemenangan Kerajaan Nanas
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.18, now + idx * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.45);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.12);
+                        osc.stop(now + idx * 0.12 + 0.46);
+                    });
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir audio otomatis
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // =========================================================================
+        // FUNGSI PENGACAKAN FISHER-YATES (UNTUK OPSI A, B, C, D & SOAL)
+        // =========================================================================
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // =========================================================================
+        // ALUR PERMAINAN KUIS
+        // =========================================================================
+        function startQuiz() {
+            initAudio();
+            const modeRadio = document.querySelector('input[name="orderMode"]:checked');
+            selectedOrderMode = modeRadio ? modeRadio.value : 'sequential';
+
+            // Siapkan 60 soal
+            activeQuestions = selectedOrderMode === 'shuffled'
+                ? shuffleArray(QUESTION_BANK)
+                : [...QUESTION_BANK];
+
+            currentIndex = 0;
+            correctCount = 0;
+            missedQuestions = [];
+            categoryStats = {
+                "Benda di Rumah": { correct: 0, total: 15, icon: "🛋️" },
+                "Kegiatan di Rumah": { correct: 0, total: 15, icon: "🧹" },
+                "Preposisi Tempat": { correct: 0, total: 15, icon: "📦" },
+                "Terjemahan Kalimat": { correct: 0, total: 15, icon: "📝" }
+            };
+
+            // Tampilkan layar kuis
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.add('flex');
+            document.getElementById('homeBtn').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            const q = activeQuestions[currentIndex];
+            const total = activeQuestions.length;
+
+            // Update Header Status & Progress Bar
+            document.getElementById('qNumber').textContent = currentIndex + 1;
+            document.getElementById('categoryBadge').textContent = `${q.catIcon} ${q.category}`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('currentScore').textContent = Math.round((correctCount / total) * 100);
+            document.getElementById('progressBar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            // Update Isi Kartu Soal
+            document.getElementById('questionTopicHint').textContent = q.topicHint;
+            document.getElementById('questionEmoji').textContent = q.catIcon;
+            document.getElementById('questionText').textContent = `${currentIndex + 1}. ${q.question}`;
+
+            // Sembunyikan kotak umpan balik
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.classList.add('hidden');
+
+            // ACAK POSISI PILIHAN GANDA (A, B, C, D) AGAR TIDAK MONOTON DI SATU HURUF
+            const shuffledOptions = shuffleArray(q.options);
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            shuffledOptions.forEach((optionText, idx) => {
+                const letter = letters[idx];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-300 bg-white flex items-center gap-3.5 font-bold text-slate-800 text-base md:text-lg cursor-pointer';
+                btn.dataset.optionValue = optionText;
+
+                btn.innerHTML = `
+                    <span class="option-badge shrink-0 w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 font-display font-bold flex items-center justify-center text-base">
+                        ${letter}
+                    </span>
+                    <span class="leading-snug">${optionText}</span>
+                `;
+
+                btn.addEventListener('click', () => handleAnswerSelect(btn, optionText, q));
+                optionsContainer.appendChild(btn);
+            });
+
+            // Animasi kartu masuk
+            const card = document.getElementById('questionCard');
+            card.classList.remove('animate-pop');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('animate-pop');
+        }
+
+        function handleAnswerSelect(selectedBtn, selectedText, questionObj) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const isCorrect = selectedText === questionObj.answer;
+            const allButtons = document.querySelectorAll('#optionsContainer button');
+
+            // Nonaktifkan semua tombol opsi dan tandai jawaban benar & salah
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer');
+                const val = btn.dataset.optionValue;
+
+                if (val === questionObj.answer) {
+                    btn.classList.add('option-correct');
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('option-wrong');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+            const nextBtn = document.getElementById('nextBtn');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (isCorrect) {
+                correctCount++;
+                if (categoryStats[questionObj.category]) {
+                    categoryStats[questionObj.category].correct++;
+                }
+                playTone('correct');
+
+                const praises = [
+                    "Hebat! Jawabanmu Benar! 🍍",
+                    "Luar Biasa, Kesatria Nanas! 👑",
+                    "Tepat Sekali! Kamu Pintar! 🌟",
+                    "Mantap! Koin Nanas Bertambah! ✨"
+                ];
+                const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = randomPraise;
+                feedbackExplanation.textContent = questionObj.explanation;
+            } else {
+                playTone('wrong');
+                selectedBtn.classList.add('animate-shake');
+
+                missedQuestions.push({
+                    number: currentIndex + 1,
+                    question: questionObj.question,
+                    userAnswer: selectedText,
+                    correctAnswer: questionObj.answer,
+                    explanation: questionObj.explanation
+                });
+
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `Kurang Tepat! Jawaban benar: "${questionObj.answer}"`;
+                feedbackExplanation.textContent = questionObj.explanation;
+            }
+
+            // Update skor langsung
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('currentScore').textContent = Math.round((correctCount / activeQuestions.length) * 100);
+
+            // Ubah teks tombol jika sudah soal ke-60
+            if (currentIndex === activeQuestions.length - 1) {
+                nextBtn.textContent = "🏆 Lihat Hasil Akhir";
+            } else {
+                nextBtn.textContent = "Soal Berikutnya ➡️";
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            playTone('fanfare');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('flex');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const score100 = Math.round((correctCount / total) * 100);
+            const wrongCount = total - correctCount;
+
+            document.getElementById('finalScore100').textContent = score100;
+            document.getElementById('finalCorrect').textContent = correctCount;
+            document.getElementById('finalWrong').textContent = wrongCount;
+
+            // Tentukan Gelar Bangsawan Kerajaan Nanas berdasarkan nilai
+            let rankEmoji = "👑🍍";
+            let rankTitle = "Raja / Ratu Nanas Agung!";
+            let rankMsg = "Sempurna dan luar biasa! Kamu sangat siap menghadapi ujian ASAS Bahasa Inggris Kelas 4!";
+
+            if (score100 >= 90) {
+                rankEmoji = "👑🍍";
+                rankTitle = "Raja / Ratu Nanas Agung!";
+                rankMsg = "Luar biasa! Penguasaan kosakata rumah, kegiatan sehari-hari, dan preposisi tempatmu sangat hebat!";
+            } else if (score100 >= 75) {
+                rankEmoji = "🛡️🍍";
+                rankTitle = "Panglima Istana Nanas!";
+                rankMsg = "Bagus sekali! Kamu sudah menguasai sebagian besar materi ASAS Bahasa Inggris Kelas 4.";
+            } else if (score100 >= 60) {
+                rankEmoji = "⚔️🌴";
+                rankTitle = "Kesatria Muda Kerajaan Nanas!";
+                rankMsg = "Cukup baik! Ayo pelajari lagi beberapa soal yang masih keliru agar nilaimu semakin tinggi.";
+            } else {
+                rankEmoji = "🌱🍍";
+                rankTitle = "Penjelajah Pemula Kerajaan Nanas!";
+                rankMsg = "Terus semangat berlatih! Klik tombol di bawah untuk melihat pembahasan dan coba main lagi ya.";
+            }
+
+            document.getElementById('rankBadgeEmoji').textContent = rankEmoji;
+            document.getElementById('rankTitle').textContent = rankTitle;
+            document.getElementById('rankMessage').textContent = rankMsg;
+
+            // Render Rincian Skor per Materi
+            const breakdownEl = document.getElementById('categoryBreakdown');
+            breakdownEl.innerHTML = '';
+            Object.entries(categoryStats).forEach(([catName, stat]) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-50 border-2 border-slate-200 rounded-xl p-3 flex items-center justify-between';
+                div.innerHTML = `
+                    <span class="font-bold text-slate-700 text-sm">${stat.icon} ${catName}</span>
+                    <span class="font-display font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-lg text-sm">
+                        ${stat.correct} / ${stat.total}
+                    </span>
+                `;
+                breakdownEl.appendChild(div);
+            });
+
+            // Tombol Review Soal yang Salah
+            const reviewBtn = document.getElementById('reviewMissedBtn');
+            const missedContainer = document.getElementById('missedListContainer');
+            missedContainer.classList.add('hidden');
+
+            if (missedQuestions.length > 0) {
+                reviewBtn.classList.remove('hidden');
+                document.getElementById('missedCountBtn').textContent = missedQuestions.length;
+
+                const missedItemsEl = document.getElementById('missedItems');
+                missedItemsEl.innerHTML = '';
+                missedQuestions.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border border-rose-200 rounded-xl p-3 text-sm';
+                    card.innerHTML = `
+                        <p class="font-bold text-slate-800 mb-1">Soal #${item.number}: ${item.question}</p>
+                        <p class="text-rose-600 font-semibold">❌ Jawabanmu: ${item.userAnswer}</p>
+                        <p class="text-emerald-700 font-bold">✅ Jawaban Benar: ${item.correctAnswer}</p>
+                        <p class="text-slate-600 text-xs mt-1">${item.explanation}</p>
+                    `;
+                    missedItemsEl.appendChild(card);
+                });
+            } else {
+                reviewBtn.classList.add('hidden');
+            }
+        }
+
+        function toggleMissedReview() {
+            const box = document.getElementById('missedListContainer');
+            box.classList.toggle('hidden');
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        function confirmReturnHome() {
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function goToHome() {
+            closeConfirmModal();
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('flex');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
